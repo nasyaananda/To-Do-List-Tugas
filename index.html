@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Tugas Sekolah</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .circle {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .circle i {
+      font-size: 28px;
+      color: white;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #2c2c54;
+      font-weight: 700;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 30px;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .form input {
+      padding: 14px;
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form input:focus {
+      outline: none;
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    }
+
+    #subject {
+      grid-column: 1 / span 2;
+    }
+
+    #dueDate {
+      grid-column: 1 / span 2;
+    }
+
+    #addTask {
+      grid-column: 1 / span 2;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #addTask:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(106, 17, 203, 0.4);
+    }
+
+    #addTask:active {
+      transform: translateY(0);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .task {
+      border: 1px solid #e9ecef;
+      border-left: 6px solid #6a11cb;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 15px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .task:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-content {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .task-content .check {
+      margin-right: 15px;
+      transform: scale(1.4);
+      cursor: pointer;
+      accent-color: #6a11cb;
+    }
+
+    .task-content .info {
+      flex: 1;
+    }
+
+    .task.completed {
+      opacity: 0.7;
+      border-left-color: #27ae60;
+    }
+
+    .task.completed .subject,
+    .task.completed .title,
+    .task.completed .date {
+      text-decoration: line-through;
+      color: #6c757d;
+    }
+
+    .task .subject {
+      font-weight: bold;
+      color: #2c2c54;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .task .title {
+      margin: 5px 0;
+      color: #495057;
+      font-size: 16px;
+    }
+
+    .task .date {
+      font-size: 14px;
+      color: #6c757d;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .task .date i {
+      color: #6a11cb;
+    }
+
+    .task .status {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      padding: 8px 15px;
+      border-top-right-radius: 15px;
+      border-bottom-left-radius: 15px;
+      font-size: 12px;
+      font-weight: bold;
+      display: none;
+      box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+    }
+
+    .task .delete {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: #e74c3c;
+      transition: all 0.3s ease;
+    }
+
+    .task .delete:hover {
+      transform: scale(1.1);
+      color: #c0392b;
+    }
+
+    .delete .icon {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .delete-text {
+      font-size: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 60px;
+      margin-bottom: 15px;
+      color: #dee2e6;
+    }
+
+    .empty-state p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #6a11cb;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    @media (max-width: 600px) {
+      .form {
+        grid-template-columns: 1fr;
+      }
+      
+      #subject, #dueDate, #addTask {
+        grid-column: 1;
+      }
+      
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .stats {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="circle">
+        <i class="fas fa-tasks"></i>
+      </div>
+      <h2>To Do List Tugas Sekolah</h2>
+    </div>
+
+    <div class="form">
+      <input type="text" id="subject" placeholder="Mata pelajaran (contoh: Matematika, Bahasa Indonesia)">
+      <input type="text" id="title" placeholder="Judul tugas (contoh: Kerjakan latihan halaman 25)">
+      <input type="date" id="dueDate">
+      <button id="addTask"><i class="fas fa-plus-circle"></i> Tambah Tugas</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="totalTasks">0</div>
+        <div class="stat-label">Total Tugas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="completedTasks">0</div>
+        <div class="stat-label">Selesai</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="pendingTasks">0</div>
+        <div class="stat-label">Belum Selesai</div>
+      </div>
+    </div>
+
+    <ul id="taskList">
+      <!-- State kosong akan ditampilkan jika tidak ada tugas -->
+      <div class="empty-state" id="emptyState">
+        <i class="fas fa-clipboard-list"></i>
+        <p>Belum ada tugas. Yuk tambahkan tugas pertama kamu!</p>
+      </div>
+    </ul>
+  </div>
+
+  <script>
+    // DOM Selection
+    const addBtn = document.getElementById("addTask");
+    const taskList = document.getElementById("taskList");
+    const emptyState = document.getElementById("emptyState");
+    const totalTasksEl = document.getElementById("totalTasks");
+    const completedTasksEl = document.getElementById("completedTasks");
+    const pendingTasksEl = document.getElementById("pendingTasks");
+
+    // Format tanggal Indonesia
+    function formatTanggalIndonesia(tanggal) {
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+
+      const dateObj = new Date(tanggal);
+      const hari = dateObj.getDate();
+      const namaBulan = bulan[dateObj.getMonth()];
+      const tahun = dateObj.getFullYear();
+
+      return `${hari} ${namaBulan} ${tahun}`;
+    }
+
+    // Update statistik
+    function updateStats() {
+      const tasks = document.querySelectorAll('.task');
+      const completedTasks = document.querySelectorAll('.task.completed').length;
+      
+      totalTasksEl.textContent = tasks.length;
+      completedTasksEl.textContent = completedTasks;
+      pendingTasksEl.textContent = tasks.length - completedTasks;
+      
+      // Tampilkan/sembunyikan empty state
+      if (tasks.length === 0) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+    }
+
+    // Tandai tugas sebagai selesai
+    function selesaiTugas(checkbox) {
+      const task = checkbox.closest('.task');
+      const status = task.querySelector('.status');
+      
+      if (checkbox.checked) {
+        task.classList.add('completed');
+        status.style.display = 'inline-block';
+      } else {
+        task.classList.remove('completed');
+        status.style.display = 'none';
+      }
+      
+      updateStats();
+    }
+
+    // Hapus tugas
+    function hapusTugas(deleteBtn) {
+      const task = deleteBtn.closest('.task');
+      task.style.animation = 'fadeOut 0.3s ease';
+      
+      setTimeout(() => {
+        taskList.removeChild(task);
+        updateStats();
+      }, 300);
+    }
+
+    // Tambah tugas baru
+    addBtn.addEventListener("click", () => {
+      const subject = document.getElementById("subject").value.trim();
+      const title = document.getElementById("title").value.trim();
+      const dueDate = document.getElementById("dueDate").value;
+
+      if (!subject || !title || !dueDate) {
+        alert("Harap lengkapi semua data!");
+        return;
+      }
+
+      // Buat elemen tugas baru
+      const li = document.createElement("li");
+      li.className = "task";
+      li.innerHTML = `
+        <span class="status">Selesai</span>
+        <div class="task-content">
+          <input type="checkbox" class="check" onchange="selesaiTugas(this)">
+          <div class="info">
+            <div class="subject">${subject}</div>
+            <div class="title">${title}</div>
+            <div class="date"><i class="far fa-calendar-alt"></i> Tenggat: ${formatTanggalIndonesia(dueDate)}</div>
+          </div>
+        </div>
+        <div class="delete" onclick="hapusTugas(this)">
+          <div class="icon"><i class="fas fa-trash-alt"></i></div>
+          <div class="delete-text">Hapus</div>
+        </div>
+      `;
+
+      // Tambahkan animasi saat elemen dimasukkan
+      li.style.animation = 'fadeIn 0.5s ease';
+      taskList.appendChild(li);
+
+      // Reset form
+      document.getElementById("subject").value = "";
+      document.getElementById("title").value = "";
+      document.getElementById("dueDate").value = "";
+
+      // Update statistik
+      updateStats();
+    });
+
+    // Animasi CSS
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(20px); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Inisialisasi statistik
+    updateStats();
+  </script>
+</body>
+</html>

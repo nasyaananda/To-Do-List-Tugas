@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;              /* Hitung padding & border dalam ukuran elemen */
+  font-family: 'Segoe UI', sans-serif; /* Gunakan font modern dan bersih */
+}
+
+body {
+  margin: 0;                           /* Hilangkan margin default */
+  background-color: #f0f2f5;           /* Warna latar belakang halaman */
+  display: flex;                       /* Gunakan flexbox */
+  justify-content: center;            /* Pusatkan isi secara horizontal */
+  padding: 20px;                       /* Jarak dari pinggir layar */
+}
+
+.container {
+  max-width: 600px;                    /* Batas lebar container */
+  background: white;                   /* Warna latar putih */
+  border-radius: 16px;                 /* Sudut membulat */
+  padding: 24px;                       /* Ruang dalam container */
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);/* Bayangan halus */
+  width: 100%;                         /* Lebar penuh sesuai pembungkus */
+  position: relative;                  /* Untuk elemen posisi absolut di dalamnya */
+}
+
+.delete {
+  position: absolute;                 /* Letakkan relatif terhadap container */
+  top: 40px;                          /* Jarak dari atas */
+  right: 20px;                        /* Jarak dari kanan */
+  display: flex;                      /* Susun ikon dan teks secara vertikal */
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;                    /* Tanda kursor tangan */
+  font-size: 0.8em;                   /* Ukuran teks kecil */
+  color: red;                         /* Warna merah */
+}
+
+.delete .icon {
+  font-size: 20px;                    /* Ukuran ikon */
+  line-height: 1;                     /* Tinggi baris normal */
+}
+
+.delete-text {
+  margin-top: 2px;                    /* Jarak antara ikon dan teks */
+}
+
+.header {
+  display: flex;                      /* Susun elemen header secara horizontal */
+  align-items: center;               /* Sejajarkan secara vertikal */
+  gap: 10px;                          /* Jarak antar elemen */
+  margin-bottom: 20px;                /* Jarak ke bawah */
+}
+
+.circle {
+  width: 60px;                        /* Lebar lingkaran */
+  height: 60px;                       /* Tinggi lingkaran */
+  background-color: #2c2c54;         /* Warna lingkaran */
+  border-radius: 50%;                /* Buat bentuk lingkaran */
+  position: absolute;                /* Posisi tetap */
+  top: -20px;                         /* Naik ke atas */
+  left: -30px;                        /* Geser ke kiri */
+}
+
+.header h2 {
+  margin: 0;                          /* Hilangkan margin default */
+  font-size: 20px;                    /* Ukuran judul */
+}
+
+.form input, .form button {
+  display: block;                     /* Elemen tampil satu baris ke bawah */
+  width: 100%;                        /* Lebar penuh */
+  margin: 10px 0;                     /* Jarak vertikal */
+  padding: 12px;                      /* Ruang dalam */
+  border-radius: 8px;                 /* Sudut membulat */
+  border: 1px solid #ccc;             /* Garis abu tipis */
+}
+
+.form button {
+  background-color: #2c2c54;          /* Warna tombol */
+  color: white;                       /* Warna teks tombol */
+  font-weight: bold;                  /* Teks tebal */
+  cursor: pointer;                    /* Kursor tangan */
+  border: none;                       /* Tanpa garis */
+  width: 100px;                       /* Lebar tombol tetap */
+  margin-left: 450px;                 /* Geser ke kanan */
+}
+
+ul {
+  list-style: none;                   /* Hilangkan bullet list */
+  padding: 0;                         /* Hilangkan padding default */
+}
+
+.task {
+  border: 1px solid #ddd;             /* Garis tepi abu */
+  border-left: 6px solid #2c2c54;     /* Garis tebal di kiri */
+  border-radius: 10px;                /* Sudut membulat */
+  padding: 15px;                      /* Ruang dalam */
+  margin-top: 12px;                   /* Jarak antar tugas */
+  background: #fff;                   /* Warna latar putih */
+  display: flex;                      /* Gunakan flexbox */
+  flex-direction: column;             /* Susun secara vertikal */
+  gap: 8px;                           /* Jarak antar elemen */
+  position: relative;                 /* Untuk posisi tombol hapus */
+}
+
+.task-content {
+  display: flex;                      /* Susun isi tugas secara horizontal */
+  align-items: center;               /* Sejajarkan tengah vertikal */
+}
+
+.task-content .check {
+  margin-right: 12px;                 /* Jarak checkbox dari teks */
+  transform: scale(1.2);              /* Perbesar checkbox */
+}
+
+.task content .info{
+  padding-left: 4px;                  /* Jarak sisi kiri info */
+}
+
+.task.completed {
+  opacity: 0.7;                       /* Transparan */
+  text-decoration: line-through;     /* Coret teks jika selesai */
+}
+
+.task .subject {
+  font-weight: bold;                 /* Judul mata pelajaran tebal */
+  color: #2c2c54;                    /* Warna biru tua */
+  text-align: left;                  /* Rata kiri */
+}
+
+.task .title {
+  margin: 4px 0;                     /* Jarak atas bawah */
+  text-align: left;                 /* Rata kiri */
+}
+
+.task .date {
+  font-size: 0.9em;                  /* Ukuran kecil */
+  color: #666;                       /* Warna abu */
+  text-align: left;                 /* Rata kiri */
+}
+
+.task .status {
+  position: absolute;               /* Tempel di pojok */
+  top: 0;
+  right: 0;
+  background-color: #27ae60;        /* Warna hijau */
+  color: white;                     /* Teks putih */
+  padding: 6px 12px;                /* Ruang dalam status */
+  border-top-right-radius: 10px;    /* Sudut atas kanan membulat */
+  border-bottom-left-radius: 10px;  /* Sudut bawah kiri membulat */
+  font-size: 0.8em;                 /* Ukuran kecil */
+  display: none;                    /* Sembunyikan dulu */
+}
+
+.task button.delete {
+  position: absolute;               /* Tempel di pojok atas kanan */
+  top: 10px;
+  right: 20px;
+  background-color: transparent;    /* Tombol tanpa latar */
+  color: red;                       /* Teks merah */
+  border: none;                     /* Tanpa border */
+  cursor: pointer;                  /* Tangan saat hover */
+  font-weight: bold;                /* Teks tebal */
+}
+
+@media (max-width: 600px) {
+  .task .status {
+    top: auto;                      /* Hapus pengaturan top */
+    bottom: 10px;                   /* Letakkan di bawah */
+    right: 20px;                    /* Jarak dari kanan */
+  }
+}
